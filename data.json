@@ -21,7 +21,11 @@
       "url": "https://doi.org/10.1016/j.compchemeng.2024.108585",
       "verify": "原文核实",
       "week": 1,
-      "year": 2024
+      "year": 2024,
+      "tech": "统计与机器学习",
+      "goal": "技术综述",
+      "metric": "全流程应用与三类落地挑战",
+      "question": "ML 在抗体 CMC 里到底能用在哪？"
     },
     {
       "category": "上游工艺",
@@ -44,7 +48,11 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12308009/",
       "verify": "原文核实",
       "week": 1,
-      "year": 2025
+      "year": 2025,
+      "tech": "优化与实验设计",
+      "goal": "工艺优化",
+      "metric": "AMBR 验证滴度优于传统 DOE",
+      "question": "培养基优化能不能少做实验、做得更好？"
     },
     {
       "category": "PAT与数字孪生",
@@ -67,7 +75,11 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10710501/",
       "verify": "原文核实",
       "week": 1,
-      "year": 2023
+      "year": 2023,
+      "tech": "统计与机器学习",
+      "goal": "过程监测",
+      "metric": "连续监测 100+ 种组分",
+      "question": "一根拉曼探头能看清整个培养过程吗？"
     },
     {
       "category": "PAT与数字孪生",
@@ -90,7 +102,11 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10251777/",
       "verify": "原文核实",
       "week": 1,
-      "year": 2023
+      "year": 2023,
+      "tech": "统计与机器学习",
+      "goal": "过程监测",
+      "metric": "每 38 秒一次产品质量测量",
+      "question": "产品聚集和片段化能近实时监测吗？"
     },
     {
       "category": "下游纯化",
@@ -113,7 +129,11 @@
       "url": "https://doi.org/10.1016/j.chroma.2025.466193",
       "verify": "原文核实",
       "week": 1,
-      "year": 2025
+      "year": 2025,
+      "tech": "机理与混合建模",
+      "goal": "工艺优化",
+      "metric": "低数据量下迁移学习识别设计空间",
+      "question": "数据很少时，设计空间怎么划？"
     },
     {
       "category": "下游纯化",
@@ -136,7 +156,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/39782766/",
       "verify": "原文核实（摘要）",
       "week": 1,
-      "year": 2025
+      "year": 2025,
+      "tech": "统计与机器学习",
+      "goal": "质量预测",
+      "metric": "97 个 mAb × 5 种树脂建模",
+      "question": "只看序列能预判纯化适配性吗？"
     },
     {
       "category": "下游纯化",
@@ -159,7 +183,11 @@
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0021967322006781",
       "verify": "公开摘要核实",
       "week": 1,
-      "year": 2022
+      "year": 2022,
+      "tech": "神经网络与深度学习",
+      "goal": "异常检测",
+      "metric": "提前 4 个循环预警 · 收率 R²=0.96",
+      "question": "Protein A 柱失效能提前多久预警？"
     },
     {
       "category": "制剂与稳定性",
@@ -182,7 +210,11 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8794240/",
       "verify": "原文核实",
       "week": 1,
-      "year": 2022
+      "year": 2022,
+      "tech": "统计与机器学习",
+      "goal": "质量预测",
+      "metric": "聚集 r=0.89 · 黏度准确率 0.86",
+      "question": "高浓度制剂的聚集和黏度能提前预测吗？"
     },
     {
       "category": "灌装与视觉检查",
@@ -205,7 +237,11 @@
       "url": "https://aws.amazon.com/blogs/industries/merck-builds-hawkavi-platform-on-aws-to-reduce-product-reject-rates/",
       "verify": "公开资料（企业自报）",
       "week": 1,
-      "year": 2022
+      "year": 2022,
+      "tech": "统计与机器学习",
+      "goal": "异常检测",
+      "metric": "误剔率下降约 50%（企业自报）",
+      "question": "视觉检查误剔的根因怎么追？"
     },
     {
       "category": "质量体系与偏差CAPA",
@@ -228,7 +264,11 @@
       "url": "https://www.microsoft.com/en/customers/story/27171-catalent-azure-openai-in-foundry-models",
       "verify": "公开资料（企业自报）",
       "week": 1,
-      "year": 2026
+      "year": 2026,
+      "tech": "生成式 AI 与知识检索",
+      "goal": "知识管理",
+      "metric": "RAG 辅助偏差调查（无量化节省披露）",
+      "question": "生成式 AI 能进 GMP 偏差调查吗？"
     },
     {
       "category": "监管框架",
@@ -251,7 +291,11 @@
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological",
       "verify": "公开资料（监管状态已标注）",
       "week": 1,
-      "year": 2025
+      "year": 2025,
+      "tech": "监管与可信度",
+      "goal": "监管研究",
+      "metric": "FDA 七步可信度评估框架",
+      "question": "AI 模型上 GMP，监管要看什么证据？"
     },
     {
       "category": "PAT与数字孪生",
@@ -274,12 +318,16 @@
       "url": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2025/proceeding/paper/predicting-and-optimizing",
       "verify": "公开资料（会议）",
       "week": 1,
-      "year": 2025
+      "year": 2025,
+      "tech": "机理与混合建模",
+      "goal": "过程监测",
+      "metric": "机理 + 神经 ODE 预测滴度与质量属性",
+      "question": "数字孪生能同时预测滴度和糖型吗？"
     }
   ],
   "title": "生物制药 CMC × AI 案例看板",
   "updated": "2026-12-16",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "version_history": [
     {
       "date": "2026-12-16",
@@ -295,6 +343,11 @@
       "version": "1.0.2",
       "date": "2026-12-16",
       "note": "修复版本号缓存不同步：数据请求绕过缓存，版本号以最新数据为准。"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-16",
+      "note": "结构大改：四页签情报产品形态，精选问句轮播、技术×环节矩阵联动筛选、卡片/表格双视图、收藏与三例对比、详情层流程图；保留悬浮图表与全部历史案例。"
     }
   ],
   "weeks": [
@@ -303,5 +356,10 @@
       "note": "首版：12 个已核实种子案例，覆盖上游、PAT/数字孪生、下游、制剂、分析质量、视觉检查、偏差/CAPA 与监管框架。",
       "week": 1
     }
+  ],
+  "featured": [
+    "protein-a-anomaly-yield-ml",
+    "wang-2023-computational-raman",
+    "merck-hawkavi-visual-inspection"
   ]
 }
