@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物制药 CMC × AI 案例看板</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#17202b;--muted:#667085;--line:#dfe4ec;--accent:#1769d6;--accent2:#0e9f8a;--warn:#b7791f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:clamp(24px,4vw,38px);margin:8px 0 6px}
+.sub{color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat,.panel,.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:13px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.panel h2{font-size:16px;margin:0 0 12px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 28px;align-items:center;gap:8px;margin:8px 0;cursor:pointer;font-size:13px}
+.bar-track{background:#e9eef5;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;min-width:4px}
+.bar-row:hover .bar-label,.bar-row.active .bar-label{color:var(--accent);font-weight:700}
+#tooltip{position:fixed;pointer-events:none;background:#101828;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.5;max-width:260px;opacity:0;transition:opacity .12s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+input[type=search]{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:#fff}
+select{padding:9px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.count{color:var(--muted);font-size:13px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+@media(max-width:560px){.cases{grid-template-columns:1fr}.bar-row{grid-template-columns:88px 1fr 24px}}
+.case{cursor:pointer}.case:hover{border-color:#b9cbe6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#eaf2fd;color:#1559ad}
+.tag.mat{background:#e6f6f2;color:#087f6d}.tag.verify{background:#fff4d6;color:var(--warn)}
+.case h3{font-size:16px;line-height:1.45;margin:4px 0 8px}
+.method{color:var(--muted);font-size:13px;line-height:1.55}
+.detail{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.7}
+.case.open .detail{display:block}
+.detail h4{margin:12px 0 4px;font-size:13px;color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0}
+.node{flex:1 1 120px;background:#f0f6ff;border:1px solid #cfe2fb;border-radius:10px;padding:8px;font-size:12px;line-height:1.5;text-align:center}
+.arrow{align-self:center;color:var(--accent);font-weight:700}
+a{color:var(--accent);word-break:break-all}
+.timeline{margin-top:28px}
+.week{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.week b{white-space:nowrap}.week p{margin:0;color:var(--muted);line-height:1.6}
+footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:28px}
+.empty{padding:32px;text-align:center;color:var(--muted)}
+.version-badge{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin:4px 8px 4px 0}
+.version-date{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>生物制药 CMC × AI 案例看板</h1>
+<p class="sub">收集生物制药 CMC 层面结合 AI 的案例与 paper：上游工艺、PAT 与数字孪生、下游纯化、制剂与稳定性、分析与质量、灌装与视觉检查、质量体系与偏差 CAPA、监管框架。每周更新，历史按周归档保留。图表可悬浮看细节、点击筛选；卡片点击展开核心内容与流程图。</p>
+<p><span class="version-badge" id="versionBadge">v1.0.0</span><span class="version-date" id="updated"></span></p>
+</header>
+<section class="stats" id="stats"></section>
+<section class="charts">
+<div class="panel"><h2>分类分布（点击筛选）</h2><div id="chartCategory"></div></div>
+<div class="panel"><h2>年份趋势（点击筛选）</h2><div id="chartYear"></div></div>
+<div class="panel"><h2>成熟度分布（点击筛选）</h2><div id="chartMaturity"></div></div>
+</section>
+<div class="toolbar" id="toolbar"></div>
+<p class="count" id="count"></p>
+<main class="cases" id="cases"></main>
+<section class="panel timeline"><h2>按周归档时间线</h2><div id="timeline"></div></section>
+<section class="panel timeline"><h2>版本历史</h2><div id="versionHistory"></div></section>
+<footer><p><span class="version-badge" id="versionBadgeFooter">v1.0.0</span><span class="version-date" id="updatedFooter"></span></p>
+说明：企业自报、会议资料、公开摘要与监管草案状态均在每例「核实等级」中标注，不等同于独立验证。来源链接以原文/发布机构为准。每周新增案例升次版本，内容订正升修订号，结构大改升主版本。</footer>
+</div>
+<div id="tooltip"></div>
+<script>
+const state={data:null,category:'全部',year:'全部',maturity:'全部',week:'全部',q:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function counts(key){const m=new Map();state.data.cases.forEach(c=>m.set(String(c[key]),(m.get(String(c[key]))||0)+1));return [...m.entries()].sort((a,b)=>key==='year'?a[0]-b[0]:b[1]-a[1]);}
+function renderChart(el,key,label){
+  const rows=counts(key),max=Math.max(...rows.map(r=>r[1]),1);
+  el.innerHTML=rows.map(([name,n])=>{
+    const pct=Math.round(n/state.data.cases.length*100);
+    const titles=state.data.cases.filter(c=>String(c[key])===name).map(c=>c.title).join('；');
+    return `<div class="bar-row ${String(state[key])===name?'active':''}" data-key="${key}" data-value="${esc(name)}" data-tip="${esc(label+'：'+name+'，'+n+' 例（'+pct+'%）\n'+titles)}">
+      <span class="bar-label">${esc(name)}</span>
+      <span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.max(n/max*100,4)}%"></span></span>
+      <span>${n}</span></div>`;
+  }).join('');
+  el.querySelectorAll('.bar-row').forEach(row=>{
+    row.addEventListener('click',()=>{const k=row.dataset.key;state[k]=state[k]===row.dataset.value?'全部':row.dataset.value;render();});
+    row.addEventListener('mousemove',e=>{const t=$('tooltip');t.textContent=row.dataset.tip;t.style.opacity=1;t.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';t.style.top=(e.clientY+14)+'px';});
+    row.addEventListener('mouseleave',()=>$('tooltip').style.opacity=0);
+    row.addEventListener('touchstart',e=>{const t=$('tooltip');t.textContent=row.dataset.tip;t.style.opacity=1;t.style.left='16px';t.style.top='16px';setTimeout(()=>t.style.opacity=0,2600);},{passive:true});
+  });
+}
+function filtered(){
+  return state.data.cases.filter(c=>{
+    if(state.category!=='全部'&&c.category!==state.category)return false;
+    if(state.year!=='全部'&&String(c.year)!==String(state.year))return false;
+    if(state.maturity!=='全部'&&c.maturity!==state.maturity)return false;
+    if(state.week!=='全部'&&String(c.week)!==String(state.week))return false;
+    if(state.q){const hay=[c.title,c.category,c.method,c.core,c.result,c.type].join(' ').toLowerCase();if(!hay.includes(state.q.toLowerCase()))return false;}
+    return true;
+  });
+}
+function renderToolbar(){
+  const cats=['全部',...new Set(state.data.cases.map(c=>c.category))];
+  const weeks=['全部',...state.data.weeks.map(w=>String(w.week))];
+  $('toolbar').innerHTML=cats.map(c=>`<button class="chip ${state.category===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')
+    +`<input type="search" id="search" placeholder="搜索案例、方法、关键词…" value="${esc(state.q)}">`
+    +`<select id="weekSel" aria-label="按期次筛选">${weeks.map(w=>`<option value="${w}" ${String(state.week)===w?'selected':''}>${w==='全部'?'全部期次':'第 '+w+' 期'}</option>`).join('')}</select>`
+    +(state.year!=='全部'||state.maturity!=='全部'?`<button class="chip" id="clearFilters">清除图表筛选（${esc(state.year!=='全部'?state.year+' 年 ':'')}${esc(state.maturity!=='全部'?state.maturity:'')}）</button>`:'');
+  $('toolbar').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{state.category=b.dataset.cat;render();});
+  $('search').oninput=e=>{state.q=e.target.value;renderCases();};
+  $('weekSel').onchange=e=>{state.week=e.target.value;render();};
+  const clear=$('clearFilters');if(clear)clear.onclick=()=>{state.year='全部';state.maturity='全部';render();};
+}
+function renderCases(){
+  const list=filtered();
+  $('count').textContent=`显示 ${list.length} / ${state.data.cases.length} 例`;
+  $('cases').innerHTML=list.length?list.map(c=>`
+  <article class="case" tabindex="0">
+    <div class="tags"><span class="tag">${esc(c.category)}</span><span class="tag">${esc(c.year)} · ${esc(c.type)}</span><span class="tag mat">${esc(c.maturity)}</span><span class="tag verify">${esc(c.verify)}</span><span class="tag">第 ${esc(c.week)} 期</span></div>
+    <h3>${esc(c.title)}</h3><p class="method">${esc(c.method)}</p>
+    <div class="detail">
+      <h4>核心内容</h4><p>${esc(c.core)}</p>
+      <h4>关键结果</h4><p>${esc(c.result)}</p>
+      <h4>流程图</h4><div class="flow">${c.flow.map((n,i)=>`${i?'<span class="arrow">→</span>':''}<span class="node">${esc(n)}</span>`).join('')}</div>
+      <h4>对 MSAT / 技术转移的启示</h4><p>${esc(c.msat)}</p>
+      <h4>局限</h4><p>${esc(c.limit)}</p>
+      <h4>来源</h4><p>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.url)}</a>`:'公开资料汇总（见核实等级标注）'}</p>
+    </div>
+  </article>`).join(''):'<div class="empty">没有符合条件的案例，试试清除筛选。</div>';
+  $('cases').querySelectorAll('.case').forEach(card=>{
+    const toggle=()=>card.classList.toggle('open');
+    card.addEventListener('click',toggle);
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  });
+}
+function render(){
+  const d=state.data;
+  $('versionBadge').textContent='v'+d.version;
+  $('versionBadgeFooter').textContent='v'+d.version;
+  $('updated').textContent=`更新日期：${d.updated} · 共 ${d.weeks.length} 期 · 历史内容全部保留`;
+  $('updatedFooter').textContent=`更新日期：${d.updated}`;
+  $('versionHistory').innerHTML=[...(d.version_history||[])].reverse().map(v=>
+    `<div class="week"><b>v${esc(v.version)}</b><div><div>${esc(v.date)}</div><p>${esc(v.note)}</p></div></div>`).join('');
+  $('stats').innerHTML=[
+    [d.cases.length,'收录案例'],[new Set(d.cases.map(c=>c.category)).size,'CMC 环节'],
+    [d.cases.filter(c=>c.maturity==='生产部署').length,'生产部署'],
+    [d.weeks.length,'归档期次']
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  renderChart($('chartCategory'),'category','分类');
+  renderChart($('chartYear'),'year','年份');
+  renderChart($('chartMaturity'),'maturity','成熟度');
+  renderToolbar();renderCases();
+  $('timeline').innerHTML=[...d.weeks].sort((a,b)=>b.week-a.week).map(w=>
+    `<div class="week"><b>第 ${esc(w.week)} 期</b><div><div>${esc(w.date)} · 本期 ${d.cases.filter(c=>c.week===w.week).length} 例</div><p>${esc(w.note)}</p></div></div>`).join('');
+}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(d=>{state.data=d;render();})
+  .catch(e=>{$('cases').innerHTML='<div class="empty">数据加载失败：'+esc(e.message)+'。请通过 http 服务或 GitHub Pages 访问（file:// 下浏览器会拦截 fetch）。</div>';});
+</script>
+</body>
+</html>
