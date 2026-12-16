@@ -34,6 +34,7 @@ select{padding:9px;border:1px solid var(--line);border-radius:999px;background:#
 .tag.mat{background:#e6f6f2;color:#087f6d}.tag.verify{background:#fff4d6;color:var(--warn)}
 .case h3{font-size:16px;line-height:1.45;margin:4px 0 8px}
 .method{color:var(--muted);font-size:13px;line-height:1.55}
+.source-line{color:var(--muted);font-size:12px;line-height:1.55;margin:6px 0 0}
 .detail{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.7}
 .case.open .detail{display:block}
 .detail h4{margin:12px 0 4px;font-size:13px;color:var(--accent)}
@@ -55,7 +56,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:28px}
 <header>
 <h1>生物制药 CMC × AI 案例看板</h1>
 <p class="sub">收集生物制药 CMC 层面结合 AI 的案例与 paper：上游工艺、PAT 与数字孪生、下游纯化、制剂与稳定性、分析与质量、灌装与视觉检查、质量体系与偏差 CAPA、监管框架。每周更新，历史按周归档保留。图表可悬浮看细节、点击筛选；卡片点击展开核心内容与流程图。</p>
-<p><span class="version-badge" id="versionBadge">v1.0.0</span><span class="version-date" id="updated"></span></p>
+<p><span class="version-badge" id="versionBadge">v1.0.1</span><span class="version-date" id="updated"></span></p>
 </header>
 <section class="stats" id="stats"></section>
 <section class="charts">
@@ -68,7 +69,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:28px}
 <main class="cases" id="cases"></main>
 <section class="panel timeline"><h2>按周归档时间线</h2><div id="timeline"></div></section>
 <section class="panel timeline"><h2>版本历史</h2><div id="versionHistory"></div></section>
-<footer><p><span class="version-badge" id="versionBadgeFooter">v1.0.0</span><span class="version-date" id="updatedFooter"></span></p>
+<footer><p><span class="version-badge" id="versionBadgeFooter">v1.0.1</span><span class="version-date" id="updatedFooter"></span></p>
 说明：企业自报、会议资料、公开摘要与监管草案状态均在每例「核实等级」中标注，不等同于独立验证。来源链接以原文/发布机构为准。每周新增案例升次版本，内容订正升修订号，结构大改升主版本。</footer>
 </div>
 <div id="tooltip"></div>
@@ -100,7 +101,7 @@ function filtered(){
     if(state.year!=='全部'&&String(c.year)!==String(state.year))return false;
     if(state.maturity!=='全部'&&c.maturity!==state.maturity)return false;
     if(state.week!=='全部'&&String(c.week)!==String(state.week))return false;
-    if(state.q){const hay=[c.title,c.category,c.method,c.core,c.result,c.type].join(' ').toLowerCase();if(!hay.includes(state.q.toLowerCase()))return false;}
+    if(state.q){const hay=[c.title,c.category,c.method,c.core,c.result,c.type,c.source].join(' ').toLowerCase();if(!hay.includes(state.q.toLowerCase()))return false;}
     return true;
   });
 }
@@ -122,14 +123,14 @@ function renderCases(){
   $('cases').innerHTML=list.length?list.map(c=>`
   <article class="case" tabindex="0">
     <div class="tags"><span class="tag">${esc(c.category)}</span><span class="tag">${esc(c.year)} · ${esc(c.type)}</span><span class="tag mat">${esc(c.maturity)}</span><span class="tag verify">${esc(c.verify)}</span><span class="tag">第 ${esc(c.week)} 期</span></div>
-    <h3>${esc(c.title)}</h3><p class="method">${esc(c.method)}</p>
+    <h3>${esc(c.title)}</h3><p class="method">${esc(c.method)}</p><p class="source-line">来源：${esc(c.source)}</p>
     <div class="detail">
       <h4>核心内容</h4><p>${esc(c.core)}</p>
       <h4>关键结果</h4><p>${esc(c.result)}</p>
       <h4>流程图</h4><div class="flow">${c.flow.map((n,i)=>`${i?'<span class="arrow">→</span>':''}<span class="node">${esc(n)}</span>`).join('')}</div>
       <h4>对 MSAT / 技术转移的启示</h4><p>${esc(c.msat)}</p>
       <h4>局限</h4><p>${esc(c.limit)}</p>
-      <h4>来源</h4><p>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.url)}</a>`:'公开资料汇总（见核实等级标注）'}</p>
+      <h4>来源</h4><p>${esc(c.source)}${c.url?` · <a href="${esc(c.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">查看原文</a>`:''}</p>
     </div>
   </article>`).join(''):'<div class="empty">没有符合条件的案例，试试清除筛选。</div>';
   $('cases').querySelectorAll('.case').forEach(card=>{

@@ -1,21 +1,4 @@
 {
-  "title": "生物制药 CMC × AI 案例看板",
-  "version": "1.0.0",
-  "version_history": [
-    {
-      "version": "1.0.0",
-      "date": "2026-12-16",
-      "note": "首版上线：第 1 期收录 12 个已核实案例，含交互图表、流程图与按周归档。"
-    }
-  ],
-  "updated": "2026-12-16",
-  "weeks": [
-    {
-      "date": "2026-12-16",
-      "note": "首版：12 个已核实种子案例，覆盖上游、PAT/数字孪生、下游、制剂、分析质量、视觉检查、偏差/CAPA 与监管框架。",
-      "week": 1
-    }
-  ],
   "cases": [
     {
       "category": "分析与质量",
@@ -32,6 +15,7 @@
       "method": "机器学习综述：软传感器、数字孪生、PAT 多变量建模",
       "msat": "适合做团队内部选题框架：先按单元操作盘点数据可用性，再决定软传感器、预测控制或离线优化的优先级。",
       "result": "Computers & Chemical Engineering 182 (2024) 108585，开放获取；覆盖上游/下游/制剂全链条应用与挑战。",
+      "source": "Computers & Chemical Engineering 2024",
       "title": "机器学习在抗体发现、工艺开发、生产与制剂中的应用综述",
       "type": "综述论文",
       "url": "https://doi.org/10.1016/j.compchemeng.2024.108585",
@@ -54,6 +38,7 @@
       "method": "贝叶斯优化（高斯过程）+ 溶解度热力学约束 + 批量并行实验",
       "msat": "培养基/补料优化可从大 DOE 转向小批量序贯优化；热力学/溶解度等硬约束应前置进算法，而非事后剔除。",
       "result": "iScience 28 (2025) 112944；实验验证滴度优于经典 DOE 方法，支持多并行实验的数据高效优化。",
+      "source": "iScience 2025",
       "title": "贝叶斯优化 + 溶液热力学约束优化 CHO 培养基",
       "type": "论文",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12308009/",
@@ -76,6 +61,7 @@
       "method": "拉曼光谱 + PLS/岭回归/XGBoost/神经网络，贝叶斯优化自动预处理",
       "msat": "PAT 建模的人力瓶颈在预处理与谱区选择，自动化管线可显著降低每个新分子/新工艺的建模成本。",
       "result": "Scientific Reports 13 (2023) 21805；可连续监测 100+ 组分，模型精度优于传统 PLS 回归。",
+      "source": "Scientific Reports 2023",
       "title": "拉曼光谱 + 机器学习全面建模 CHO 培养过程",
       "type": "论文",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10710501/",
@@ -98,6 +84,7 @@
       "method": "拉曼 + 液体处理机器人自动校准 + 机器学习解谱",
       "msat": "下游 PAT 的关键不是算法而是校准数据通量；自动混样校准可复用到 IEX/HIC/UFDF 等单元操作。",
       "result": "mAbs 15 (2023) 2220149；每 38 秒一次产品质量测量；169 组校准光谱与离线质量属性在 48 小时内自动生成。",
+      "source": "mAbs 2023",
       "title": "计算拉曼在线监测产品聚集与片段化（Boehringer Ingelheim）",
       "type": "论文（工业）",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10251777/",
@@ -120,6 +107,7 @@
       "method": "人工神经网络分类 + 机理模型合成数据迁移学习（QbDD）",
       "msat": "早期开发数据少时，机理模型合成数据可作先验，减少湿实验轮次；设计空间结论仍需边缘条件实验确认。",
       "result": "Journal of Chromatography A 1759 (2025) 466193；高数据量下纯数据驱动表现强，中数据量迁移学习提升精度，低数据量下迁移学习不可或缺。",
+      "source": "Journal of Chromatography A 2025",
       "title": "机器学习增强 Protein A 层析工艺设计空间识别",
       "type": "论文",
       "url": "https://doi.org/10.1016/j.chroma.2025.466193",
@@ -142,6 +130,7 @@
       "method": "高通量批结合筛选 + PCA 降维 + 核岭回归 + 蛋白语言模型描述符",
       "msat": "候选分子筛选阶段即可预警纯化难点，把下游风险前移到分子选择，减少后期工艺返工。",
       "result": "mAbs 17 (2025) 2439988；覆盖 97 个单抗、5 种层析树脂、2 种盐型及 pH/盐浓度范围，比较 4 类描述符集。",
+      "source": "mAbs 2025",
       "title": "QSPR 模型由序列预测单抗纯化工艺适配性",
       "type": "论文（工业）",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39782766/",
@@ -164,6 +153,7 @@
       "method": "PCA+Isolation Forest / LSTM 自编码器异常检测；PLS-ANN 收率预测",
       "msat": "树脂寿命管理可从固定循环数转向状态监测；提前预警为换柱排产与偏差预防留出窗口。",
       "result": "两种异常检测均提前 4 个循环预测柱完整性失效；PLS-ANN 收率预测 R²=0.96、RMSE=0.014，优于 PLS 的 R²=0.88、RMSE=0.028（公开摘要数据）。",
+      "source": "Journal of Chromatography A 2022",
       "title": "Protein A 层析柱完整性异常预警与收率预测",
       "type": "论文",
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0021967322006781",
@@ -186,6 +176,7 @@
       "method": "全长抗体分子动力学特征 + kNN 回归 / 逻辑回归",
       "msat": "制剂开发早期可用计算筛选高风险分子，优先安排实测资源；特征可解释性有助于指导分子工程改造。",
       "result": "mAbs 14 (2022) 2026208；聚集速率预测 r=0.89（CDRH2 表面正电荷图 + Fv 疏水残基溶剂可及面积）；黏度分类准确率 0.86。",
+      "source": "mAbs 2022",
       "title": "机器学习预测高浓度抗体聚集与黏度",
       "type": "论文",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8794240/",
@@ -208,9 +199,10 @@
       "method": "云端 ML 图像分类标注 + 工艺数据关联分析（AWS/SageMaker）",
       "msat": "先做离线误剔分析再谈在线判定，是视觉检查 AI 的低风险落地路径；图像与工艺数据打通是前提。",
       "result": "企业自报：多个产品线总体误剔率下降 50%（2022 年 11 月口径，未经独立验证）。",
+      "source": "AWS for Industries Blog 2022（MSD 作者）",
       "title": "Merck/MSD HawkAVI：ML 分析视觉检查误剔根因",
       "type": "工业案例",
-      "url": "",
+      "url": "https://aws.amazon.com/blogs/industries/merck-builds-hawkavi-platform-on-aws-to-reduce-product-reject-rates/",
       "verify": "公开资料（企业自报）",
       "week": 1,
       "year": 2022
@@ -230,9 +222,10 @@
       "method": "RAG 检索历史偏差/CAPA + LLM 分类与初稿生成（只读）",
       "msat": "偏差助手适合只读先行：检索与起草提效，判定与签署保留人工，符合 GMP 数据完整性边界。",
       "result": "公开资料显示推广接近完成、偏差管理出现早期效率迹象；尚无已发表的量化节省数字。",
+      "source": "Microsoft Customer Stories 2026",
       "title": "Catalent Qai：生成式 AI 偏差调查与 CAPA 助手",
       "type": "工业案例",
-      "url": "",
+      "url": "https://www.microsoft.com/en/customers/story/27171-catalent-azure-openai-in-foundry-models",
       "verify": "公开资料（企业自报）",
       "week": 1,
       "year": 2026
@@ -252,9 +245,10 @@
       "method": "风险导向可信度评估：模型风险 = 模型影响 × 决策后果",
       "msat": "立项时即按应用场景与模型风险分级，预留可信度证据与生命周期监测计划；模型变更可结合 ICH Q12 既定条件与变更管理方案。",
       "result": "FDA 指南仍为草案（非实施版）；FDA-EMA 十原则为非约束性指导；Annex 22 为征求意见草案，状态以发布机构为准。",
+      "source": "FDA 草案指南 2025（主链接）；EMA 2024、FDA-EMA 2026、EU/PIC/S Annex 22 草案 2025 见核心内容",
       "title": "FDA/EMA AI 监管框架：可信度评估与 Good AI Practice",
       "type": "监管指南",
-      "url": "",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological",
       "verify": "公开资料（监管状态已标注）",
       "week": 1,
       "year": 2025
@@ -274,12 +268,35 @@
       "method": "机理动力学 + 神经 ODE（neural ODE）混合建模",
       "msat": "混合模型比纯黑箱更适合外推与放大讨论；可先用于工艺表征的虚拟实验设计，再谈在线孪生控制。",
       "result": "AIChE 2025 会议公开资料称工业级复杂反应器预测精度高；无公开量化误差指标，属会议自报。",
+      "source": "AIChE Annual Meeting 2025",
       "title": "Merck GARNET：机理 + 神经 ODE 混合生物反应器数字孪生",
       "type": "会议资料（工业）",
       "url": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2025/proceeding/paper/predicting-and-optimizing",
       "verify": "公开资料（会议）",
       "week": 1,
       "year": 2025
+    }
+  ],
+  "title": "生物制药 CMC × AI 案例看板",
+  "updated": "2026-12-16",
+  "version": "1.0.1",
+  "version_history": [
+    {
+      "date": "2026-12-16",
+      "note": "首版上线：第 1 期收录 12 个已核实案例，含交互图表、流程图与按周归档。",
+      "version": "1.0.0"
+    },
+    {
+      "date": "2026-12-16",
+      "note": "补齐全部案例来源与原链接并整体复核",
+      "version": "1.0.1"
+    }
+  ],
+  "weeks": [
+    {
+      "date": "2026-12-16",
+      "note": "首版：12 个已核实种子案例，覆盖上游、PAT/数字孪生、下游、制剂、分析质量、视觉检查、偏差/CAPA 与监管框架。",
+      "week": 1
     }
   ]
 }
