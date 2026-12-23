@@ -782,11 +782,92 @@
       ],
       "week": 1,
       "type": "paper"
+    },
+    {
+      "id": "planchestainer-2026-ecmo-perfusion-ml",
+      "title": "ECMO 闭环 ML 优化 CHO 灌流培养（Lonza 参与，预印本）",
+      "category": "上游工艺",
+      "year": 2026,
+      "type": "预印本（工业参与）",
+      "method": "序贯稳态灌流 + 自动化数据整合 + 每稳态后迭代再训练预测模型推荐下一轮条件（ECMO）",
+      "core": "Planchestainer 等在 24 平行 Sartorius Ambr 250 灌流平台上，对两株产单抗 CHO 细胞系实施 Experiment-Capture-Model-Optimise 框架：每个灌流稳态生成一个观测，模型整合在线/离线数据后推荐下一轮运行条件，不中断运行连续优化。",
+      "result": "四轮稳态后细胞特异性生产率最高提升至约 6 倍（全文口径：相对相应对照培养平均值的归一化 qP）；验证实验中优化条件相对标准/对照条件维持约 3–4 倍更高生产率。摘要未报滴度数值与培养时长。",
+      "msat": "灌流工艺开发可借鉴「稳态即数据点、轮间再训练」的序贯优化节奏；引用倍数时必须带对照基线，不能当作相对现行工艺的增益承诺。",
+      "limit": "bioRxiv 预印本，未经同行评审；小规模 Ambr 平台、两株细胞系，放大与糖型等质量属性影响未在摘要中报告；12 位作者中 10 人为 Lonza Biologics 雇员（利益冲突已声明，数据依申请并经 Lonza 审查提供）。",
+      "source": "bioRxiv 预印本 2026-12-16（DOI 10.64898/2026.12.14.773998）",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.14.773998v1",
+      "verify": "原文核实（预印本，未同行评审）",
+      "maturity": "概念验证",
+      "tech": "优化与实验设计",
+      "goal": "工艺优化",
+      "metric": "qP 最高约 6 倍（相对对照，预印本）",
+      "question": "灌流培养能不能边跑边用 ML 调条件？",
+      "flow": [
+        "序贯稳态灌流运行",
+        "在线/离线数据自动整合",
+        "模型再训练推荐下一轮条件",
+        "验证实验对比对照"
+      ],
+      "week": 2
+    },
+    {
+      "id": "astellas-genedata-bioprocess-2026",
+      "title": "Astellas 选型 Genedata Bioprocess：CMC 数据底座支撑 AI 与数字孪生",
+      "category": "PAT与数字孪生",
+      "year": 2026,
+      "type": "工业案例",
+      "method": "云端数据底座连接仪器、统一 CMC 工作流，自动捕获实验设计/工艺参数/产品质量数据，支撑 in silico 预测与实验数据闭环",
+      "core": "Genedata 2026-12-17 宣布 Astellas 选型 Genedata Bioprocess 数字化、自动化其部分全球 CMC 运营，作为 Lab of the Future 一环：结构化、可追溯数据为高级分析、预测模型与反映实验室/生产实际的数字孪生提供基础，并支持 21 CFR Part 11 等合规技术控制。",
+      "result": "企业公告未披露部署初始规模、时间表或量化收益；24 小时自主实验室为愿景表述，非已实现结果。",
+      "msat": "先建可追溯数据底座再谈 AI/孪生，是大型药企 CMC 数字化的典型顺序；选型公告的价值在路线信号，不在效果证据。",
+      "limit": "供应商企业自报；无量化提效/缩短周期数据，部署范围与验证状态未披露。",
+      "source": "Genedata 官方公告 2026-12-17",
+      "url": "https://www.genedata.com/company/news/details/press-release/genedata-announces-new-partnership-to-automate-cmc-operations",
+      "verify": "公开资料（企业自报）",
+      "maturity": "中试验证",
+      "tech": "生成式 AI 与知识检索",
+      "goal": "知识管理",
+      "metric": "CMC 数据底座选型（无量化收益披露）",
+      "question": "AI 进 CMC 前，数据底座要先建到什么程度？",
+      "flow": [
+        "仪器与 CMC 工作流连接",
+        "实验/工艺/质量数据自动捕获",
+        "in silico 预测与实验闭环",
+        "合规追溯与审计"
+      ],
+      "week": 2
+    },
+    {
+      "id": "idbs-polar-nova-2026",
+      "title": "IDBS Polar Nova：面向 CMC 团队的 AI 原生工作流平台开放早期访问",
+      "category": "分析与质量",
+      "year": 2026,
+      "type": "工业案例",
+      "method": "AI 原生科学工作流与数据平台：保留科学上下文与谱系、受治理的智能体执行、AI 决策可提出/举证/审核/批准/审计",
+      "core": "IDBS（Danaher）2026-12-17 开放 Polar Nova 早期访问申请，面向生物制药开发与 CMC 团队（工艺/分析开发、制剂与技术转移等有界可复用场景）；平台仍在开发中，2027 年分三波（Execute and Discover / Connect and Reuse / Understand and Trust）让入选团队上手评估。",
+      "result": "尚无客户部署或量化效果披露；厂商明示目标结果为设计愿景、不保证实现，未来产品信息不构成产品承诺。",
+      "msat": "信号在于供应商把「可追溯、可审核」做成 CMC AI 平台的头条卖点；早期访问适合用有界场景验证治理与谱系，而非先押注全面迁移。",
+      "limit": "供应商自报且产品未正式发布；无定价、通用可用时间与独立验证数据。",
+      "source": "IDBS 官方产品页/早期访问公告 2026-12",
+      "url": "https://www.idbs.com/polar/polar-nova/",
+      "verify": "公开资料（企业自报）",
+      "maturity": "概念验证",
+      "tech": "生成式 AI 与知识检索",
+      "goal": "知识管理",
+      "metric": "2027 三波早期访问（无效果数据）",
+      "question": "CMC 的 AI 平台，治理与谱系怎么做进产品？",
+      "flow": [
+        "申请早期访问（有界场景）",
+        "2027 三波上手评估",
+        "AI 决策举证与人工审核",
+        "反馈塑造正式产品"
+      ],
+      "week": 2
     }
   ],
   "title": "生物制药 CMC × AI 案例看板",
-  "updated": "2026-12-16",
-  "version": "2.2.0",
+  "updated": "2026-12-23",
+  "version": "2.3.0",
   "version_history": [
     {
       "date": "2026-12-16",
@@ -817,6 +898,11 @@
       "version": "2.2.0",
       "date": "2026-12-16",
       "note": "补收机理建模/数字孪生线 6 例（Shi/Lin 团队 IEC 数字孪生、连续下游、CaptureSMB 建模、CEX 模型优化，Silva 高通量数字孪生，Antonakoudis 糖基化混合模型），共 29 例；明确口径为代表性收录、非穷尽。"
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-23",
+      "note": "第 2 期周更：新增 3 例（Lonza 参与的 ECMO 灌流 ML 预印本、Astellas×Genedata CMC 数据底座、IDBS Polar Nova 早期访问），共 32 例；代表性收录、非穷尽，企业自报与预印本状态已标注。"
     }
   ],
   "weeks": [
@@ -824,6 +910,11 @@
       "date": "2026-12-16",
       "note": "首版+历史回溯+数字孪生补收，共 29 例，覆盖 2011-2026；代表性收录，非穷尽。",
       "week": 1
+    },
+    {
+      "week": 2,
+      "date": "2026-12-23",
+      "note": "第 2 期：新增上游灌流 ML 预印本 1 例、CMC 数据/AI 平台工业动态 2 例，共 32 例；代表性收录，非穷尽。"
     }
   ],
   "featured": [
